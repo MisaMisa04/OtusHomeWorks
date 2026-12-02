@@ -1,0 +1,7 @@
+dependencies {
+    implementation(project(":L18-jdbc:demo"))
+
+    implementation("ch.qos.logback:logback-classic:1.4.11")
+    implementation("org.flywaydb:flyway-core:12.6.2")
+    implementation("org.postgresql:postgresql:42.7.10")
+}

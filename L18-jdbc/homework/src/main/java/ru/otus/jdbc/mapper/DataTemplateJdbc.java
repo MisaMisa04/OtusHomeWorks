@@ -65,11 +65,11 @@ public class DataTemplateJdbc<T> implements DataTemplate<T> {
                         try {
                             val = rs.getObject(fieldName);
                             field.set(object, val);
-                            objects.add(object);
                         } catch (Exception e) {
                             throw new RuntimeException(e);
                         }
                     });
+                    objects.add(object);
                 }
                 return objects;
             } catch (Exception e) {

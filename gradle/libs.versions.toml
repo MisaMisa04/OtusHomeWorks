@@ -8,6 +8,7 @@ lombok = "org.projectlombok:lombok:1.18.48"
 spring-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring"}
 slf4j-api={module="org.slf4j:slf4j-api", version.ref="slf4j"}
 slf4j-provider={module="org.slf4j:slf4j-simple", version.ref="slf4j"}
+logback="ch.qos.logback:logback-classic:1.4.11"
 
 [bundles]
 slf4j=["slf4j-api", "slf4j-provider"]

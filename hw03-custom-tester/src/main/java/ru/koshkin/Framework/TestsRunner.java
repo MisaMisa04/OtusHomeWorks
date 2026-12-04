@@ -30,24 +30,24 @@ public class TestsRunner {
             try {
                 System.out.printf("Starting of %s\n", testMethod.getName());
                 Object testCase = declaredConstructor.newInstance();
-                runMethods(beforeMethods, testCase);
-                testMethod.setAccessible(true);
-                CustomAssertion assertion = (CustomAssertion) testMethod.invoke(testCase);
-                statistics.incrementTotal();
+                try {
+                    runMethods(beforeMethods, testCase);
+                    testMethod.setAccessible(true);
+                    CustomAssertion assertion = (CustomAssertion) testMethod.invoke(testCase);
+                    result.setSuccessful(assertion.isSuccess());
+                    result.setText(assertion.getText());
+                    if (assertion.isSuccess()) statistics.incrementPassed();
+                    else statistics.incrementFailed();
+                } finally {
+                    runMethods(afterMethods, testCase);
+                }
 
-                result.setSuccessful(assertion.isSuccess());
-                result.setText(assertion.getText());
-
-                if (assertion.isSuccess()) statistics.incrementPassed();
-                else statistics.incrementFailed();
-
-                runMethods(afterMethods, testCase);
             } catch (Exception e) {
                 System.out.println(formExceptionText(testMethod, e));
                 result.setGotException(true);
-                statistics.incrementTotal();
                 statistics.incrementExceptions();
             } finally {
+                statistics.incrementTotal();
                 testResults.add(result);
                 System.out.printf("End of %s\n\n", testMethod.getName());
             }

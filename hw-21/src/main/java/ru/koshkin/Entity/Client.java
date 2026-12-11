@@ -42,9 +42,11 @@ public class Client implements Cloneable {
         this.id = id;
         this.name = name;
         this.address = address;
-        address.setClient(this); // reversed connection of entities here
+        if (address != null)
+            address.setClient(this); // reversed connection of entities here
         this.phones = phones;
-        this.phones.forEach(phone -> phone.setClient(this)); // and here
+        if (phones != null)
+            this.phones.forEach(phone -> phone.setClient(this)); // and here
     }
 
     @Override

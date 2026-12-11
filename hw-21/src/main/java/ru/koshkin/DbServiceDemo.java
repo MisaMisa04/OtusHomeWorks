@@ -29,9 +29,6 @@ public class DbServiceDemo {
         var dbPassword = configuration.getProperty("hibernate.connection.password");
 
         new MigrationsExecutorFlyway(dbUrl, dbUserName, dbPassword).executeMigrations();
-        // after this, we'll have, according to not_so_fast.sql migration file
-        // a "sample client" client with "Lenin's prospect" street
-        // and 6 phones like +7-[4-9]00-900-90-90
 
         var sessionFactory = HibernateUtils.buildSessionFactory(configuration, Client.class, Address.class, Phone.class);
 

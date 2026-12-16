@@ -9,9 +9,27 @@ spring-dependencies = { module = "org.springframework.boot:spring-boot-dependenc
 slf4j-api={module="org.slf4j:slf4j-api", version.ref="slf4j"}
 slf4j-provider={module="org.slf4j:slf4j-simple", version.ref="slf4j"}
 logback="ch.qos.logback:logback-classic:1.4.11"
+#junit-assert4j-testcontainer
+junit-jupiter-engine="org.junit.jupiter:junit-jupiter-engine:5.11.4"
+junit-jupiter-params="org.junit.jupiter:junit-jupiter-params:5.11.4"
+junit-platform-launcher="org.junit.platform:junit-platform-launcher:6.2.0-M1"
+assertj-core="org.assertj:assertj-core:3.27.7"
+mockito-junit-jupiter="org.mockito:mockito-junit-jupiter:5.23.0"
+junit-jupiter="org.testcontainers:junit-jupiter:1.21.4"
+#testcontainers
+testcontainers-postgres="org.testcontainers:postgresql:1.21.4"
+
 
 [bundles]
 slf4j=["slf4j-api", "slf4j-provider"]
+testImpl=[
+    "junit-jupiter-engine",
+    "junit-jupiter-params",
+    "junit-platform-launcher",
+    "assertj-core",
+    "mockito-junit-jupiter",
+    "junit-jupiter"
+]
 
 [plugins]
 shadow = "com.gradleup.shadow:9.4.1"

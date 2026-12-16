@@ -66,6 +66,7 @@ public class DbServiceDemo {
 
         // enabling the power of cache!
         dbServiceClient.enableCache();
+        sc.nextLine(); // hit enter!
 
         log.info("Start getting ALL client ids list...");
         tStart = System.currentTimeMillis();
@@ -97,6 +98,8 @@ public class DbServiceDemo {
 
         // off cache
         dbServiceClient.disableCache();
+        sc.nextLine(); // hit enter!
+
         log.info("Start getting EVERY client entity of prev list...");
         tStart = System.currentTimeMillis();
         allClientIds.forEach(dbServiceClient::getClient);

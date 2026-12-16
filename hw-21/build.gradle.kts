@@ -10,6 +10,8 @@ repositories {
 }
 
 dependencies {
+
+    implementation(project(":hw22-cache"))
     compileOnly(libs.lombok)
     annotationProcessor(libs.lombok)
     implementation(libs.logback)

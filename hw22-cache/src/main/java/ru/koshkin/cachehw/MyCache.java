@@ -39,4 +39,9 @@ public class MyCache<K, V> implements HwCache<K, V> {
     public void removeListener(HwListener<K, V> listener) {
         this.listeners.remove(listener);
     }
+
+    @Override
+    public int getSize() {
+        return this.map.size();
+    }
 }

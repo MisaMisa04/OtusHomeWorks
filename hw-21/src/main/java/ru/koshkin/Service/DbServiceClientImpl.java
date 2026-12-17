@@ -40,6 +40,26 @@ public class DbServiceClientImpl implements DBServiceClient {
         return this.cache != null;
     }
 
+    private void storeClientInCache(long clientId, Client client) {
+        try {
+            final var cacheClient = client.clone();
+            cacheClient.setId(null); // remove hard link to ID so GC could clean cache
+            cache.put(clientId, cacheClient);
+        } catch (NullPointerException e) {
+            cache.put(clientId, null);
+        }
+    }
+
+    private Client getClientFromCache(long clientId) {
+        try {
+            final var cacheClient = cache.get(clientId).clone();
+            cacheClient.setId(clientId);
+            return cacheClient;
+        } catch (NullPointerException e) {
+            return null;
+        }
+    }
+
     @Override
     public Client saveClient(Client client) {
         return transactionManager.doInTransaction(session -> {
@@ -48,12 +68,12 @@ public class DbServiceClientImpl implements DBServiceClient {
                 var savedClient = clientDataTemplate.insert(session, clientCloned);
                 log.info("created client: {}", clientCloned);
                 if (isCacheEnabled())
-                    cache.put(savedClient.getId(), savedClient);
+                    storeClientInCache(savedClient.getId(), savedClient);
                 return savedClient;
             }
             var savedClient = clientDataTemplate.update(session, clientCloned);
             if (isCacheEnabled())
-                cache.put(savedClient.getId(), savedClient);
+                storeClientInCache(savedClient.getId(), savedClient);
             log.info("updated client: {}", savedClient);
             return savedClient;
         });
@@ -61,12 +81,16 @@ public class DbServiceClientImpl implements DBServiceClient {
 
     @Override
     public Optional<Client> getClient(long id) {
-        if (isCacheEnabled() && cache.get(id) != null) {
-            return Optional.of(cache.get(id));
+        if (isCacheEnabled()) {
+            final var clientFromCache = getClientFromCache(id);
+            if (clientFromCache != null)
+                return Optional.of(clientFromCache);
         }
         return transactionManager.doInReadOnlyTransaction(session -> {
             var clientOptional = clientDataTemplate.findById(session, id);
             log.info("client: {}", clientOptional);
+            if (isCacheEnabled() && clientOptional.isPresent())
+                storeClientInCache(id, clientOptional.get());
             return clientOptional;
         });
     }
@@ -81,7 +105,7 @@ public class DbServiceClientImpl implements DBServiceClient {
                 return clientList;
             } finally {
                 if (isCacheEnabled())
-                    clientList.forEach(client -> cache.put(client.getId(), client));
+                    clientList.forEach(client -> storeClientInCache(client.getId(), client));
             }
         });
     }

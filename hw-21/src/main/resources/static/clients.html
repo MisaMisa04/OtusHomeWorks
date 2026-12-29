@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="reset.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Clients</title>
+</head>
+
+<body>
+    <div class="container">
+        <div class="btns">
+            <button class="btn btn-client-create">Create client</button>
+            <button class="btn btn-client-list">Load all clients to table</button>
+        </div>
+        <table class="clients-list">
+            <caption>Clients List</caption>
+            <thead>
+                <tr>
+                    <td class="clients-list-id">id</td>
+                    <td>name</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="clients-list-id">1</td>
+                    <td>Veniam, nisi?</td>
+                </tr>
+                <tr>
+                    <td class="clients-list-id">2</td>
+                    <td>Doloremque, vero.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <!-- rly sory for jQuery, I just hate raw JS with all it's document.addEventListener, document.getElementByClass etc -->
+    <script src="https://code.jquery.com/jquery-4.1.0.min.js" integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk=" crossorigin="anonymous"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>

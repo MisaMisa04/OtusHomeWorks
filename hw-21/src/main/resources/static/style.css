@@ -1,0 +1,55 @@
+.container {
+    margin: 0 auto;
+    max-width: 1280px;
+}
+
+.login-form-header {
+    text-align: center;
+    font-weight: bold;
+    font-size: 28px;
+    margin-top: 15px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+table * {
+    border: 1px solid black;
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%;
+}
+
+.clients-list-id {
+    width: 150px;
+}
+
+.btns {
+    display: flex;
+    gap: 10px;
+    height: 50px;
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    flex-grow: 1;
+    border: none;
+    border-radius: 5px;
+    font-size: 20px;
+}
+
+.btn-client-create {
+    background-color: aquamarine;
+}
+
+.btn-client-list {
+    background-color: greenyellow;
+}
+
+.btn:hover {
+    cursor: pointer;
+}

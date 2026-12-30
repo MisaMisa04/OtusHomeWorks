@@ -9,7 +9,7 @@ create table addresses (
 
 create table clients (
     id   bigint not null primary key,
-    name varchar(50),
+    name varchar(250),
     address_id bigint REFERENCES addresses(id) ON UPDATE CASCADE ON DELETE SET NULL
 );
 

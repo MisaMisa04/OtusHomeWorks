@@ -36,7 +36,7 @@ const listClients = () => {
     })
 }
 
-const tbodyAddRow = (tbody, id, name) => {
+/*const tbodyAddRow = (tbody, id, name) => {
     if ($(tbody).is(":empty"))
         tbody.html(`
                 <tr>
@@ -49,4 +49,16 @@ const tbodyAddRow = (tbody, id, name) => {
                     <td class="clients-list-id">${id}</td>
                     <td>${name}</td>
                 </tr>`)
+}*/
+
+const tbodyAddRow = (tbody, id, name) => {
+    const $tr = $('<tr>');
+    $('<td>').addClass('clients-list-id').text(id).appendTo($tr);
+    $('<td>').text(name).appendTo($tr);
+    
+
+    if ($(tbody).is(':empty'))
+        tbody.html($tr);
+    else
+        $(tbody).find('tr:last').after($tr);
 }
